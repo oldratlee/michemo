@@ -39,3 +39,26 @@ Prompt:
 - `world2025_missing.csv` — 20 个缺人均收入（PPP）未绘制的经济体清单
 - 数据快照：`wb3_NY.GDP.PCAP.PP.CD.json`（人均 GDP PPP）、`wb3_SP.DYN.LE00.IN.json`（预期寿命）、`wb3_SP.POP.TOTL.json`（总人口）、`wb_countries.json`、`zh_countries.json`、`iso_regions.json`
 - `wealth-full.png` — 页面截图
+
+## april-zhu.com
+
+### april-zhu.com/minicharts
+
+Minicharts: 54 ways to draw your numbers
+
+Give it your numbers and it draws the chart as something from your own subject, like your spending as a pie of coins. Drawn by hand, to scale, and touchable.
+
+
+```sh
+mkdir -p ~/.claude/skills && curl -fsSL https://april-zhu.com/minicharts/minicharts.tar.gz | tar -xz -C ~/.claude/skills
+```
+
+## april-zhu.com/tinycharts
+
+Tinycharts: 28 ways to draw how things work
+
+Hand-drawn charts you can play. Each one has a real statechart behind it, so every button follows the rules of the thing it shows.
+
+```sh
+mkdir -p ~/.claude/skills && curl -fsSL https://april-zhu.com/tinycharts/tinycharts.tar.gz | tar -xz -C ~/.claude/skills
+```
