@@ -30,12 +30,12 @@ Prompt:
 
 ### 版本 2：完整经济体
 
-- `wealth-full.html` — 独立可打开页面：2023 年 199 个三项数据齐全的国家和地区（世界银行 WDI 口径）
+- `wealth-full.html` — 独立可打开页面：2025 年 197 个三项数据齐全的国家和地区（世界银行 WDI 口径；预期寿命 2025 年值尚未发布，取 2024 年最新值）
 - `full.js` — 绘图源码
 - `full_data.js` — 页面内联数据
 - `build_full.py` — 把 minicharts 引擎/示例、数据和 `full.js` 拼成单文件 HTML
 - `prepare_data.py` — 从世界银行快照生成数据文件
-- `world2023.json` / `world2023.csv` — 199 个经济体的完整数据
-- `world2023_missing.csv` — 18 个缺人均收入（PPP）未绘制的经济体清单
+- `world2025.json` / `world2025.csv` — 197 个经济体的完整数据
+- `world2025_missing.csv` — 20 个缺人均收入（PPP）未绘制的经济体清单
 - 数据快照：`wb3_NY.GDP.PCAP.PP.CD.json`（人均 GDP PPP）、`wb3_SP.DYN.LE00.IN.json`（预期寿命）、`wb3_SP.POP.TOTL.json`（总人口）、`wb_countries.json`、`zh_countries.json`、`iso_regions.json`
 - `wealth-full.png` — 页面截图

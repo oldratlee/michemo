@@ -45,7 +45,7 @@ page = f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>财富与健康 · 199 个国家和地区</title>
+<title>财富与健康 · 197 个国家和地区</title>
 <script>addEventListener("error",e => {{ const h = document.documentElement; h.dataset.errors = ((h.dataset.errors || "")+" "+e.message).trim(); }});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,16 +86,16 @@ text.ser{{font-family:var(--serif)}}
 <div class="page">
 <header id="top">
   <h1>财富与健康</h1>
-  <h2>2023 年 · 199 个有完整数据的国家和地区</h2>
+  <h2>2025 年 · 197 个有完整数据的国家和地区</h2>
   <p>红字标出中国、印度、美国、尼日利亚；其余国家或地区点开看数字。</p>
 </header>
 <article class="card">
-  <div class="cap"><h3>气泡图</h3><p>2023 年的世界：199 个国家和地区</p></div>
-  <div class="sheet"><svg id="art" viewBox="0 0 1400 900" role="img" aria-label="财富与健康：2023 年各国人均收入、预期寿命与人口的气泡图"></svg></div>
+  <div class="cap"><h3>气泡图</h3><p>2025 年的世界：197 个国家和地区</p></div>
+  <div class="sheet"><svg id="art" viewBox="0 0 1400 900" role="img" aria-label="财富与健康：2025 年各国人均收入、预期寿命与人口的气泡图"></svg></div>
   <p id="note">{NOTE}</p>
 </article>
 <footer>
-  <p>数据：世界银行世界发展指标（WDI），2023 年；人均 GDP（购买力平价，NY.GDP.PCAP.PP.CD）、出生时预期寿命（SP.DYN.LE00.IN）、总人口（SP.POP.TOTL）。个别国家收入取 2022 年最近值。世界银行口径的 217 个经济体中，199 个三项数据齐全；18 个缺收入数据未画，如古巴、委内瑞拉、朝鲜。</p>
+  <p>数据：世界银行世界发展指标（WDI），2025 年；人均 GDP（购买力平价，NY.GDP.PCAP.PP.CD）、出生时预期寿命（SP.DYN.LE00.IN）、总人口（SP.POP.TOTL）。预期寿命 2025 年值尚未发布，取 2024 年最新值；个别国家收入取 2024 或 2023 年最近值。世界银行口径的 217 个经济体中，197 个三项数据齐全；20 个缺收入数据未画，如古巴、委内瑞拉、朝鲜。</p>
   <p>大洋洲并入亚洲色。人口约 100 万以下的国家和地区用最小圆点表示，面积不再严格按人口；点开可看准确人口。数据来源：<a href="https://data.worldbank.org" target="_blank" rel="noreferrer">World Bank Open Data</a>。</p>
   <p>Drawn with <a href="https://april-zhu.com/minicharts" target="_blank" rel="noreferrer">Minicharts</a> by April Zhu.</p>
 </footer>

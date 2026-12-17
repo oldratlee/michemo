@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Rebuild world2023.csv / world2023.json / full_data.js from the committed World Bank snapshots.
+"""Rebuild world2025.csv / world2025.json / full_data.js from the committed World Bank snapshots.
 
 Inputs (snapshots in this folder):
   wb_countries.json            World Bank country list + region
-  wb3_NY.GDP.PCAP.PP.CD.json   GDP per capita, PPP, 2021-2023
-  wb3_SP.DYN.LE00.IN.json      Life expectancy at birth, 2021-2023
-  wb3_SP.POP.TOTL.json         Population, 2021-2023
+  wb3_NY.GDP.PCAP.PP.CD.json   GDP per capita, PPP, 2023-2025
+  wb3_SP.DYN.LE00.IN.json      Life expectancy at birth, 2023-2025 (2025 not yet published)
+  wb3_SP.POP.TOTL.json         Population, 2023-2025
   zh_countries.json            ISO2 -> Chinese names
   iso_regions.json             ISO3 -> region
 
 Source API (refresh the snapshots with these, then rerun):
   https://api.worldbank.org/v2/country?format=json&per_page=400
-  https://api.worldbank.org/v2/country/all/indicator/<INDICATOR>?date=2021:2023&format=json&per_page=2000
+  https://api.worldbank.org/v2/country/all/indicator/<INDICATOR>?date=2023:2025&format=json&per_page=2000
   https://raw.githubusercontent.com/umpirsky/country-list/master/data/zh_CN/country.json
   https://raw.githubusercontent.com/lukes/ISO-3166-Countries-with-Regional-Codes/master/all/all.json
 
@@ -48,7 +48,7 @@ for key, filename in INDICATORS.items():
 
 
 def latest(values):
-    for year in (2023, 2022, 2021):
+    for year in (2025, 2024, 2023):
         if year in values:
             return values[year], year
     return None, None
@@ -118,7 +118,7 @@ rows.sort(key=lambda r: -r['pop'])
 missing.sort(key=lambda r: r['name'])
 
 # Readable table for people.
-with (ROOT / 'world2023.csv').open('w', encoding='utf-8-sig', newline='') as f:
+with (ROOT / 'world2025.csv').open('w', encoding='utf-8-sig', newline='') as f:
     w = csv.writer(f)
     w.writerow(['名称', 'ISO3', '地区组', '人均收入PPP美元', '预期寿命岁', '人口', '收入年份', '寿命年份', '人口年份'])
     for r in rows:
@@ -126,7 +126,7 @@ with (ROOT / 'world2023.csv').open('w', encoding='utf-8-sig', newline='') as f:
                     r['pop'], r['gy'], r['ly'], r['py']])
 
 # The merged working set, with source-year details.
-with (ROOT / 'world2023.json').open('w', encoding='utf8') as f:
+with (ROOT / 'world2025.json').open('w', encoding='utf8') as f:
     json.dump([{k: r[k] for k in ('code', 'iso2', 'name', 'en', 'region', 'wbregion',
                                   'gdp', 'gy', 'le', 'ly', 'pop', 'py')} for r in rows],
               f, ensure_ascii=False, indent=1)
@@ -141,7 +141,7 @@ chart_rows = [{
     encoding='utf8')
 
 # The economies with missing income (or other gaps), so the footer can be checked.
-with (ROOT / 'world2023_missing.csv').open('w', encoding='utf-8-sig', newline='') as f:
+with (ROOT / 'world2025_missing.csv').open('w', encoding='utf-8-sig', newline='') as f:
     w = csv.writer(f)
     w.writerow(['名称', 'ISO3', '地区', '预期寿命岁', '人口', '说明'])
     for r in missing:
@@ -149,6 +149,6 @@ with (ROOT / 'world2023_missing.csv').open('w', encoding='utf-8-sig', newline=''
                     '' if r['le'] is None else round(r['le'], 2),
                     '' if r['pop'] is None else int(r['pop']), r['reason']])
 
-print(f'wrote world2023.csv / world2023.json ({len(rows)} economies)')
+print(f'wrote world2025.csv / world2025.json ({len(rows)} economies)')
 print(f'wrote full_data.js ({len(rows)} bubbles)')
-print(f'wrote world2023_missing.csv ({len(missing)} economies)')
+print(f'wrote world2025_missing.csv ({len(missing)} economies)')
