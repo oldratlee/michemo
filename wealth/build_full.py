@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import pathlib, re, colorsys, html
+ROOT = pathlib.Path(__file__).resolve().parent
 A = pathlib.Path('/Users/jerry/.config/comagic/skills/minicharts/assets')
 read = lambda p: pathlib.Path(p).read_text(encoding='utf8')
 
@@ -18,7 +19,7 @@ def soften(m):
 soft = lambda js: re.sub(r'#[0-9a-fA-F]{6}\b',soften,js)
 
 js = (read(A/'engine.js') + '\n' + read(A/'examples.js') + '\n'
-      + read('full_data.js') + '\n' + soft(read('full.js')) + '\n' + r'''
+      + read(ROOT/'full_data.js') + '\n' + soft(read(ROOT/'full.js')) + '\n' + r'''
 /* 触碰：气泡抬起，其余变淡，下面一行换成这只气球的数字 */
 (() => {
   const card = document.querySelector('.card');
@@ -106,5 +107,5 @@ text.ser{{font-family:var(--serif)}}
 </body>
 </html>
 '''
-pathlib.Path('wealth-full.html').write_text(page, encoding='utf8')
+(ROOT/'wealth-full.html').write_text(page, encoding='utf8')
 print('wrote wealth-full.html', len(page)//1024, 'KB')

@@ -15,7 +15,7 @@ Source API (refresh the snapshots with these, then rerun):
   https://raw.githubusercontent.com/umpirsky/country-list/master/data/zh_CN/country.json
   https://raw.githubusercontent.com/lukes/ISO-3166-Countries-with-Regional-Codes/master/all/all.json
 
-The chart is not rebuilt here; run `python3 build_full.py` afterwards.
+The chart is not rebuilt here; run `python3 wealth/build_full.py` afterwards.
 """
 import csv
 import json
